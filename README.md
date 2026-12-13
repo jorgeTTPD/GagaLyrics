@@ -62,6 +62,23 @@ Tiempos en **segundos de video** (= canción − 44.5 s). Flujo usado:
 - **Flash dorado** (pantalla, `mix-blend-mode: screen`) en 15.17 s y 22.13 s.
 - **Fade** global a/desde negro en los extremos; la barra de progreso inferior es oro.
 
+## Render 4K en la nube (GitHub Actions)
+
+El workflow `.github/workflows/render.yml` renderiza a 4K en GitHub Actions y publica el
+MP4 como artifact `video-4k`. Los assets (`public/singer.jpg` y `public/audio/chorus.mp3`)
+están commiteados en el repo para que el runner los tenga.
+
+Lanzar y descargar:
+
+```bash
+gh workflow run render.yml --repo jorgeTTPD/GagaLyrics
+gh run watch --repo jorgeTTPD/GagaLyrics
+gh run download --repo jorgeTTPD/GagaLyrics -n video-4k -D out
+```
+
+Renderiza a `--scale 2` (5056×3392) y luego baja con Lanczos a 3840×2576 (4K, 3:2).
+
+
 ## Licencia
 
 MIT para el código. La canción y la imagen NO están incluidas ni licenciadas por este repo.
